@@ -78,7 +78,7 @@
 #section(112.163, "Technical Experience")
 
 #bl(129.443, par(justify: false)[
-  *GSoC Contributor* #h(1fr) _May 2026 - August 2026_ \
+  *Software Engineer* #h(1fr) _May 2026 - August 2026_ \
   _Google Summer of Code (GSoC), Mandiant FLARE_ #h(1fr) _Remote_#h(-0.5pt)
 ])
 #bullet(156.342)[Extended the *FLOSS* malware string extraction framework with features derived from an experimental branch.]
@@ -87,7 +87,7 @@
 #bullet(195.196)[Shipped a graphical web interface to visualize the tool’s output reaching *100\% CLI feature parity*.]
 
 #bl(210.140, par(justify: false)[
-  *Research Intern* #h(1fr) _September 2025 - December 2025_ \
+  *Undergraduate Researcher* #h(1fr) _September 2025 - December 2025_ \
   _Schneider Electric and MAHE_ #h(1fr) _Manipal, Karnataka, India_#h(-0.5pt)
 ])
 #bullet(237.039)[Built an AI AppSec platform (*329K+ CVEs*, *3.3K+ attack chains*) uniting SAST, binary analysis, and exploit testing.]
@@ -104,7 +104,7 @@
 
 #bl(345.632, par(justify: false)[
   *Software Engineer* #h(1fr) _May 2025 - August 2025_ \
-  _Code for GoodTech (formerly GovTech) Dedicated Mentoring Program_ #h(1fr) _Remote_#h(-0.5pt)
+  _Code for GoodTech Dedicated Mentoring Program_ #h(1fr) _Remote_#h(-0.5pt)
 ])
 #bullet(372.531)[Created a *FastAPI backend* to parse and bulk-upload XLSForm files for validation, management and deletion.]
 #bullet(385.482)[Deployed a modular *Angular frontend* with inline errors, reducing file validation and remediation time by *4x*.]
