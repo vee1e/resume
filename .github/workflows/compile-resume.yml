@@ -9,6 +9,7 @@ on:
       - 'Lakshit_Verma_Resume.typ'
       - 'fonts-cm/**'
       - 'build.sh'
+      - 'docs/**'
       - '.github/workflows/compile-resume.yml'
   workflow_dispatch:
 
@@ -20,42 +21,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build_and_commit:
+  build_and_deploy:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Typst
-        run: |
-          curl -fsSL https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz -o /tmp/typst.tar.xz
-          tar -xJf /tmp/typst.tar.xz -C /tmp
-          sudo install -m 755 /tmp/typst-x86_64-unknown-linux-musl/typst /usr/local/bin/typst
-          typst --version
-
-      - name: Compile Resume
+      - name: Compile and deploy to gh-pages
         env:
           TZ: "Asia/Kolkata"
         run: |
-          mkdir -p docs
-          ./build.sh docs/Lakshit_Verma_Resume.pdf
+          curl -fsSL https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz \
+            | tar -xJ -C /tmp
+          PATH="/tmp/typst-x86_64-unknown-linux-musl:$PATH" ./build.sh docs/Lakshit_Verma_Resume.pdf
 
-      - name: Generate high-res thumbnail
-        run: |
-          typst compile --font-path fonts-cm --format png --ppi 300 Lakshit_Verma_Resume.typ docs/og-thumbnail.png
+          TMP_INDEX=$(mktemp)
+          rm -f "$TMP_INDEX"
+          GIT_INDEX_FILE="$TMP_INDEX" git add -f \
+            docs/Lakshit_Verma_Resume.pdf \
+            docs/index.html \
+            docs/robots.txt \
+            docs/sitemap.xml \
+            docs/.nojekyll
+          ROOT_TREE=$(GIT_INDEX_FILE="$TMP_INDEX" git write-tree --prefix=docs/)
+          rm -f "$TMP_INDEX"
 
-      - name: Commit and push changes
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "docs: update compiled resume PDF and thumbnail"
-          file_pattern: "docs/Lakshit_Verma_Resume.pdf docs/og-thumbnail.png"
-
-      - name: Deploy to gh-pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./docs
-          publish_branch: gh-pages
-          force_orphan: true
-          commit_message: "docs: update compiled resume PDF and thumbnail"
+          export GIT_AUTHOR_NAME="github-actions[bot]"
+          export GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME"
+          export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          COMMIT=$(git commit-tree "$ROOT_TREE" -m "docs: deploy resume ${GITHUB_SHA}")
+          git push origin "+${COMMIT}:refs/heads/gh-pages"
