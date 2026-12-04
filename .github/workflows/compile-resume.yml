@@ -42,7 +42,7 @@ jobs:
           rm -f "$TMP_INDEX"
           GIT_INDEX_FILE="$TMP_INDEX" git add -f \
             docs/Lakshit_Verma_Resume.pdf \
-            docs/Lakshit_Verma_CV.pdf \
+            docs/cv/Lakshit_Verma_CV.pdf \
             docs/index.html \
             docs/cv/index.html \
             docs/robots.txt \
