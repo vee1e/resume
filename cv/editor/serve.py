@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
+from xml.etree import ElementTree
 
 EDITOR = Path(__file__).resolve().parent
 SOURCE = EDITOR.parent / "Lakshit_Verma_CV.typ"
@@ -31,6 +32,61 @@ CONTROLS = {
 
 def spacing_pattern(key):
     return rf"(?m)^(  {key}: )(\d+(?:\.\d+)?)pt,$"
+
+
+# The handles follow the rendered text even when a spacing change moves it to another page.
+def page_handles(pdf):
+    result = subprocess.run(
+        ["pdftotext", "-bbox-layout", str(pdf), "-"],
+        check=True, capture_output=True, timeout=15,
+    )
+    headings = {"SKILLS", "TECHNICAL EXPERIENCE", "ACHIEVEMENTS", "PROJECTS",
+                "OPEN SOURCE", "EDUCATION", "CERTIFICATIONS"}
+    entries = {
+        "Supplicant": "project-gap",
+        "Undergraduate Researcher": "role-gap",
+        "- Cut a full audit": "bullet-gap",
+        "- Maintainer of shrunk-db/shrunk": "bullet-gap",
+        "- 1st Place, ISEA-ISAP": "achievement-gap",
+        "- C++ For C Programmers": "achievement-gap",
+    }
+    pages = []
+    for page in ElementTree.fromstring(result.stdout).findall(".//{*}page"):
+        height = float(page.attrib["height"])
+        rows = sorted(
+            (float(line.attrib["yMin"]), float(line.attrib["yMax"]),
+             " ".join(word.text or "" for word in line.findall("{*}word")))
+            for line in page.findall(".//{*}line")
+        )
+        handles = []
+
+        def add(key, y, side, anchor):
+            handles.append({
+                "key": key, "y": max(0.005, min(y / height, 0.99)),
+                "side": side, "anchor": anchor,
+            })
+
+        if rows:
+            add("page-margin", rows[0][0], "right", "page")
+        for index, (top, bottom, label) in enumerate(rows):
+            previous = max((end for start, end, _ in rows[:index] if start < top - 8), default=0)
+            above = (min(previous, top) + top) / 2
+            if label in headings:
+                next_top = next((start for start, _, _ in rows[index + 1:] if start > top + 8), bottom + 6)
+                below = (min(bottom, next_top) + next_top) / 2
+                above_key = {
+                    "OPEN SOURCE": "open-source-above",
+                    "EDUCATION": "education-gap",
+                    "CERTIFICATIONS": "certification-gap",
+                }.get(label, "section-above")
+                below_key = "open-source-below" if label == "OPEN SOURCE" else "section-below"
+                add(above_key, above, "left", label)
+                add(below_key, below, "right", label)
+            for prefix, key in entries.items():
+                if label.startswith(prefix):
+                    add(key, above, "left", prefix)
+        pages.append(handles)
+    return pages
 
 
 def render(values):
@@ -62,6 +118,7 @@ def render(values):
                 base64.b64encode(page.read_bytes()).decode("ascii")
                 for page in sorted(work.glob("page-*.png"), key=lambda p: int(p.stem.split("-")[-1]))
             ],
+            "handles": page_handles(pdf),
             "pdf": base64.b64encode(pdf.read_bytes()).decode("ascii"),
             "source": source,
         }
@@ -120,7 +177,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Preview CV spacing on this computer.")
     parser.add_argument("--port", type=int, default=8766)
     args = parser.parse_args()
-    for dependency in ("typst", "pdftoppm"):
+    for dependency in ("typst", "pdftoppm", "pdftotext"):
         if not shutil.which(dependency):
             parser.exit(1, f"Missing {dependency}. On macOS, run: brew install typst poppler\n")
     with HTTPServer(("127.0.0.1", args.port), EditorHandler) as server:

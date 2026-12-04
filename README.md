@@ -35,6 +35,6 @@ Also published via GitHub Pages at `https://vee1e.github.io/resume/` and `https:
 Run `python3 cv/editor/serve.py` and open <http://127.0.0.1:8766>. The editor
 requires Python 3, Typst, and Poppler (`brew install typst poppler` on macOS).
 
-Drag a slider to recompile the CV and preview the current page. The PDF and
-Typst downloads use the current settings. To adopt those settings in the
+Drag a grip beside the PDF page to adjust that gap. You can also click a grip
+and use the arrow keys. The PDF and Typst downloads use the current settings. To adopt those settings in the
 repository, replace `cv/Lakshit_Verma_CV.typ` with the downloaded Typst file.

@@ -5,61 +5,60 @@
 <title>CV spacing editor</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23163446'/%3E%3Cpath d='M7 10h18M7 16h18M7 22h18' stroke='%23c5e9f3' stroke-width='2'/%3E%3C/svg%3E">
 <style>
-  :root { color-scheme: light; font-family: system-ui, sans-serif; color: #163446; background: #dce8ed; accent-color: #176482; }
+  :root { color-scheme: light; font-family: system-ui, sans-serif; color: #163446; background: #dce8ed; }
   * { box-sizing: border-box; }
-  body { margin: 0; display: grid; grid-template-columns: minmax(17rem, 21rem) 1fr; min-height: 100dvh; }
-  aside { background: #f4f9fa; border-right: 1px solid #b8ccd5; padding: 1.5rem; height: 100dvh; overflow: auto; position: sticky; top: 0; }
-  h1 { font: 400 2rem Georgia, serif; margin: 0 0 1rem; letter-spacing: -.035em; }
-  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-  .control { padding: .62rem 0; border-bottom: 1px solid #d6e4e9; }
-  .control:nth-child(-n+2) { background: #e1f0f4; margin-inline: -.55rem; padding-inline: .55rem; }
-  .caption { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; font-size: .85rem; }
-  output, #page-number { font: .8rem ui-monospace, monospace; white-space: nowrap; }
-  input { width: 100%; margin: .48rem 0 0; }
-  button { font: inherit; font-size: .85rem; color: inherit; background: #f4f9fa; border: 1px solid #7e9eac; border-radius: 3px; min-height: 2.25rem; padding: .35rem .65rem; cursor: pointer; }
+  body { margin: 0; }
+  h1 { font: 400 1.5rem Georgia, serif; margin: 0; }
+  button { font: inherit; font-size: .85rem; color: inherit; background: #f4f9fa; border: 1px solid #7e9eac; border-radius: 3px; min-height: 2rem; padding: .3rem .6rem; cursor: pointer; }
   button:disabled { opacity: .5; cursor: default; }
-  button:focus-visible, input:focus-visible { outline: 2px solid #176482; outline-offset: 3px; }
+  button:focus-visible { outline: 2px solid #176482; outline-offset: 3px; }
   #download { color: white; background: #163446; border-color: #163446; }
-  .actions, nav { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; }
-  .actions { margin-top: 1rem; }
-  main { min-width: 0; }
-  .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1rem; position: sticky; top: 0; z-index: 1; padding: .75rem 1rem; background: #e9f2f5; border-bottom: 1px solid #b8ccd5; }
-  #status { font-size: .85rem; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .paper { width: min(100% - 2rem, 61rem); margin: 1rem auto 2rem; }
-  #preview { display: block; width: 100%; height: auto; aspect-ratio: 612 / 792; background: white; box-shadow: 0 4px 22px #16344628; }
+  .toolbar, nav, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; }
+  .toolbar { position: sticky; top: 0; z-index: 2; padding: .65rem 1rem; gap: .65rem 1rem; background: #e9f2f5; border-bottom: 1px solid #b8ccd5; }
+  .actions { margin-inline-start: auto; }
+  #status, #hint { font-size: .82rem; margin: 0; }
+  #status { white-space: pre-wrap; overflow-wrap: anywhere; }
+  #hint { text-align: center; margin: .65rem 1rem; }
+  .paper { position: relative; width: min(100% - 4rem, 57rem); margin: 0 auto 2rem; }
+  #preview { display: block; width: 100%; aspect-ratio: 612 / 792; background: white; box-shadow: 0 4px 22px #16344628; }
+  #handles { position: absolute; inset: 0; pointer-events: none; }
+  .grip { position: absolute; top: var(--y); transform: translateY(-50%); display: grid; place-items: center; width: 1.8rem; height: 1.4rem; min-height: 0; padding: 0; line-height: 1; color: #104962; border-color: #65a4b9; background: #e1f0f4; cursor: ns-resize; pointer-events: auto; touch-action: none; user-select: none; }
+  .left { right: 100%; }
+  .right { left: 100%; }
+  .grip:hover, .grip:focus-visible, .grip[aria-pressed="true"] { z-index: 1; color: white; background: #176482; }
+  .grip:hover::before, .grip:focus-visible::before, .grip[aria-pressed="true"]::before { content: ""; position: absolute; top: 50%; width: var(--paper-width); border-top: 1px dashed #176482; pointer-events: none; }
+  .grip::after { content: ""; position: absolute; top: calc(50% - 3px); width: var(--paper-width); height: 6px; }
+  .left::before, .left::after { left: 100%; }
+  .right::before, .right::after { right: 100%; }
   [hidden] { display: none !important; }
-  @media (max-width: 690px) {
-    body { grid-template-columns: 1fr; }
-    aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid #b8ccd5; }
-    fieldset { max-height: 35dvh; overflow: auto; padding-inline: .6rem; }
-    .paper { width: calc(100% - 1rem); }
-  }
 </style>
 
-<aside>
+<header class="toolbar">
   <h1>CV spacing editor</h1>
-  <fieldset id="controls" aria-label="Spacing in points"></fieldset>
+  <nav aria-label="Preview pages">
+    <button id="previous" disabled aria-label="Previous page">←</button>
+    <span id="page-number">Page —</span>
+    <button id="next" disabled aria-label="Next page">→</button>
+  </nav>
+  <p id="status" role="status">Rendering CV…</p>
   <div class="actions">
     <button id="reset" disabled>Reset</button>
     <button id="download" disabled>Download PDF</button>
     <button id="source" disabled>Download Typst</button>
   </div>
-</aside>
+</header>
 <main>
-  <div class="toolbar">
-    <nav aria-label="Preview pages">
-      <button id="previous" disabled aria-label="Previous page">←</button>
-      <span id="page-number">Page —</span>
-      <button id="next" disabled aria-label="Next page">→</button>
-    </nav>
-    <p id="status" role="status">Rendering CV…</p>
+  <p id="hint">Drag a gap on the page or grab its handle in the margin. Click a grip to select it, then use ↑ or ↓.</p>
+  <div class="paper">
+    <img id="preview" alt="Compiled CV preview" draggable="false" hidden>
+    <div id="handles" aria-label="Spacing handles"></div>
   </div>
-  <div class="paper"><img id="preview" alt="Compiled CV preview" hidden></div>
 </main>
 
 <script type="module">
   const get = id => document.getElementById(id);
-  const fields = get("controls");
+  const handles = get("handles");
+  const hint = get("hint");
   const status = get("status");
   const preview = get("preview");
   const previous = get("previous");
@@ -67,13 +66,22 @@
   const download = get("download");
   const source = get("source");
   const reset = get("reset");
+  const initialHint = hint.textContent;
 
-  const sliders = [];
+  const controls = new Map();
   let page = 1;
   let result;
   let revision = 0;
   let rendering = false;
   let timer;
+  let selected;
+  let drag;
+
+  function description(handle) {
+    const control = controls.get(handle.key);
+    const anchor = handle.key.startsWith("section-") ? " · " + handle.anchor : "";
+    return control.label + anchor + " · " + control.value + " pt";
+  }
 
   function showPage() {
     page = Math.min(Math.max(page, 0), result.pages.length - 1);
@@ -83,32 +91,100 @@
     get("page-number").textContent = `Page ${page + 1} / ${result.pages.length}`;
     previous.disabled = page === 0;
     next.disabled = page === result.pages.length - 1;
+    showHandles();
+  }
+
+  function showHandles() {
+    const focused = document.activeElement?.dataset.handle;
+    const existing = new Map(Array.from(handles.children, button => [button.dataset.handle, button]));
+    for (const handle of result.handles[page]) {
+      const id = handle.key + ":" + handle.anchor;
+      const button = existing.get(id) ?? makeGrip(handle, id);
+      existing.delete(id);
+      button.style.setProperty("--y", handle.y * 100 + "%");
+      button.style.setProperty("--paper-width", handles.clientWidth + "px");
+      button.setAttribute("aria-pressed", String(selected === id));
+      button.setAttribute("aria-label", description(handle));
+      button.title = description(handle);
+    }
+    for (const button of existing.values()) {
+      if (button !== drag?.button) button.remove();
+    }
+    if (focused && !drag) handles.querySelector(`[data-handle="${CSS.escape(focused)}"]`)?.focus({preventScroll: true});
+  }
+
+  function makeGrip(handle, id) {
+    const button = document.createElement("button");
+    button.className = "grip " + handle.side;
+    button.dataset.handle = id;
+    button.textContent = "↕";
+    const control = controls.get(handle.key);
+
+    function select() {
+      selected = id;
+      hint.textContent = description(handle);
+      showHandles();
+    }
+
+    function change(value) {
+      const nextValue = Math.max(0, Math.min(control.max, Math.round(value * 10) / 10));
+      if (nextValue === control.value) return;
+      control.value = nextValue;
+      hint.textContent = description(handle);
+      refresh();
+    }
+
+    button.onclick = select;
+    button.onpointerdown = event => {
+      if (event.button !== 0 || drag) return;
+      button.setPointerCapture(event.pointerId);
+      drag = {button, id: event.pointerId, start: event.clientY, value: control.value,
+              pointsPerPixel: 792 / preview.getBoundingClientRect().height};
+      select();
+    };
+    button.onpointermove = event => {
+      if (drag?.button !== button || drag.id !== event.pointerId) return;
+      change(drag.value + (event.clientY - drag.start) * drag.pointsPerPixel);
+    };
+    button.onlostpointercapture = () => {
+      if (drag?.button !== button) return;
+      drag = undefined;
+      showHandles();
+    };
+    button.onkeydown = event => {
+      const direction = {"ArrowUp": -1, "ArrowDown": 1}[event.key];
+      if (!direction) return;
+      event.preventDefault();
+      select();
+      change(control.value + direction * (event.shiftKey ? 2 : 0.5));
+    };
+    handles.append(button);
+    return button;
   }
 
   function refresh() {
     revision += 1;
     download.disabled = source.disabled = true;
     status.textContent = "Rendering CV…";
-    clearTimeout(timer);
-    timer = setTimeout(render, 120);
+    if (!rendering && !timer) timer = setTimeout(render, 70);
   }
 
   async function render() {
-    if (rendering) return;
+    timer = undefined;
     rendering = true;
     const current = revision;
     try {
-      const values = Object.fromEntries(sliders.map(({input}) => [input.name, input.valueAsNumber]));
+      const values = Object.fromEntries(Array.from(controls, ([key, control]) => [key, control.value]));
       const response = await fetch("/render", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify(values),
       });
       const data = await response.json();
-      if (current !== revision) return;
       if (!response.ok) throw new Error(data.error);
       result = data;
       showPage();
+      if (current !== revision) return;
       download.disabled = source.disabled = false;
       status.textContent = "Preview up to date";
     } catch (error) {
@@ -116,8 +192,7 @@
     } finally {
       rendering = false;
       if (current !== revision) {
-        clearTimeout(timer);
-        timer = setTimeout(render, 120);
+        timer = setTimeout(render, 70);
       }
     }
   }
@@ -131,13 +206,19 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  previous.onclick = () => { page -= 1; showPage(); };
-  next.onclick = () => { page += 1; showPage(); };
+  function turnPage(direction) {
+    page += direction;
+    selected = undefined;
+    hint.textContent = initialHint;
+    showPage();
+    window.scrollTo(0, 0);
+  }
+  previous.onclick = () => turnPage(-1);
+  next.onclick = () => turnPage(1);
   reset.onclick = () => {
-    for (const slider of sliders) {
-      slider.input.value = slider.value;
-      slider.update();
-    }
+    for (const control of controls.values()) control.value = control.initial;
+    selected = undefined;
+    hint.textContent = initialHint;
     refresh();
   };
   download.onclick = () => {
@@ -145,33 +226,13 @@
     save(new Blob([bytes], {type: "application/pdf"}), "Lakshit_Verma_CV.pdf");
   };
   source.onclick = () => save(new Blob([result.source], {type: "text/plain"}), "Lakshit_Verma_CV.typ");
+  new ResizeObserver(() => { if (result) showHandles(); }).observe(handles);
 
   try {
     const response = await fetch("/controls");
     if (!response.ok) throw new Error("Could not load CV spacing settings.");
-    for (const {key, label, max, value} of await response.json()) {
-      const row = document.createElement("div");
-      row.className = "control";
-      const caption = document.createElement("div");
-      caption.className = "caption";
-      const name = document.createElement("label");
-      name.htmlFor = key;
-      name.textContent = label;
-      const output = document.createElement("output");
-      output.htmlFor = key;
-      output.setAttribute("aria-live", "off");
-      const input = document.createElement("input");
-      Object.assign(input, {id: key, name: key, type: "range", min: "0", max, step: "0.1", value});
-      const update = () => {
-        output.value = input.value + " pt";
-        input.setAttribute("aria-valuetext", output.value);
-      };
-      input.oninput = () => { update(); refresh(); };
-      update();
-      caption.append(name, output);
-      row.append(caption, input);
-      fields.append(row);
-      sliders.push({input, value, update});
+    for (const control of await response.json()) {
+      controls.set(control.key, {...control, initial: control.value});
     }
     reset.disabled = false;
     await render();
