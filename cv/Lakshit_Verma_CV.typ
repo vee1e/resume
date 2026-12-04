@@ -3,15 +3,15 @@
 
 #let spacing = (
   page-margin: 16pt,
-  section-above: 6pt,
+  section-above: 6.5pt,
   section-below: 5.5pt,
-  open-source-above: 6pt,
+  open-source-above: 10.9pt,
   open-source-below: 5.5pt,
   role-gap: 8pt,
   bullet-gap: 6pt,
   achievement-gap: 4.2pt,
   project-gap: 11pt,
-  education-gap: 12pt,
+  education-gap: 10.4pt,
   certification-gap: 14pt,
 )
 
