@@ -1,9 +1,23 @@
 // Comprehensive CV in the same Computer Modern layout as Lakshit_Verma_Resume.typ.
 // Each point is one line. The first point of a role or project is the intro, with no numbers.
 
+#let spacing = (
+  page-margin: 16pt,
+  section-above: 6pt,
+  section-below: 5.5pt,
+  open-source-above: 6pt,
+  open-source-below: 5.5pt,
+  role-gap: 8pt,
+  bullet-gap: 6pt,
+  achievement-gap: 4.2pt,
+  project-gap: 11pt,
+  education-gap: 12pt,
+  certification-gap: 14pt,
+)
+
 #set page(
   paper: "us-letter",
-  margin: (x: 21.6pt, y: 16pt),
+  margin: (x: 21.6pt, y: spacing.page-margin),
   footer: context {
     align(center, text(font: "CMR10", size: 8pt, counter(page).display("1")))
   },
@@ -21,13 +35,13 @@
 #let just-sectioned = state("just-sectioned", false)
 
 #let section(title) = {
-  v(6pt, weak: true)
+  v(if title == "Open Source" { spacing.open-source-above } else { spacing.section-above }, weak: true)
   block(breakable: false, width: 100%, above: 0pt, below: 0pt)[
     #text(font: "CMBX10", upper(title))
     #v(2pt)
     #line(length: 100%, stroke: 0.398pt)
   ]
-  v(5.5pt)
+  v(if title == "Open Source" { spacing.open-source-below } else { spacing.section-below })
   just-sectioned.update(true)
 }
 
@@ -35,7 +49,7 @@
   let fresh = just-sectioned.get()
   just-sectioned.update(false)
   [
-    #if not fresh { v(8pt) }
+    #if not fresh { v(spacing.role-gap) }
     #block(breakable: false, width: 100%, above: 0pt, below: 0pt)[
       #par(justify: false, leading: 6.2pt, spacing: 0pt)[
         *#title* #h(1fr) #emph(dates) \
@@ -48,13 +62,13 @@
 #let bullet(body) = context {
   let fresh = just-sectioned.get()
   just-sectioned.update(false)
-  if not fresh { v(6pt) }
+  if not fresh { v(spacing.bullet-gap) }
   par(justify: false, leading: 5.125pt, spacing: 0pt, hanging-indent: 10.5pt)[
     #h(1.661pt)-#h(5.021pt)#body
   ]
 }
 
-#let achievement(body, date) = par(justify: false, leading: 5.125pt, spacing: 4.2pt)[
+#let achievement(body, date) = par(justify: false, leading: 5.125pt, spacing: spacing.achievement-gap)[
   #h(1.661pt)-#h(5.021pt)#body #h(1fr) #emph[#date#h(-0.5pt)]
 ]
 
@@ -74,7 +88,7 @@
 #let proj(body) = context {
   let fresh = just-sectioned.get()
   just-sectioned.update(false)
-  if not fresh { v(11pt) }
+  if not fresh { v(spacing.project-gap) }
   block(width: 100%, above: 0pt, below: 0pt)[
     #set par(justify: false, leading: 5.125pt, spacing: 0pt)
     #body
@@ -208,7 +222,7 @@
 #bullet[Merged *2* PRs into #prs("chaoss/UNSDG-classifier-tool"), fixing how it reads a project link and how it shows those score cards.]
 #bullet[Merged a PR into #prs("mrexodia/ida-pro-mcp"), so a code editor can keep a live session open with the reverse-engineering tool.]
 
-#v(12pt)
+#v(spacing.education-gap)
 #block(breakable: false, spacing: 0pt, above: 0pt, below: 0pt, section("Education") + school(
   "Manipal Institute of Technology, Manipal",
   "July 2023 - November 2027",
@@ -221,7 +235,7 @@
   ]
 ])
 
-#v(14pt)
+#v(spacing.certification-gap)
 #section("Certifications")
 #achievement[An Introduction to Interactive Programming in Python (Part 1), Rice University.][Jan 2026]
 #achievement[C++ For C Programmers, Part A, University of California, Santa Cruz.][Jan 2024]

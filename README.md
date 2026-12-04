@@ -29,3 +29,12 @@ Also published via GitHub Pages at `https://vee1e.github.io/resume/` and `https:
 
 1. Build locally with `./build.sh` and `./cv/build.sh`.
 2. GitHub Actions (`.github/workflows/compile-resume.yml`) compiles both PDFs on push and force-pushes an orphan commit to `gh-pages`. Both live in one workflow because each run replaces the whole `gh-pages` tree, so separate workflows would overwrite each other.
+
+## Adjust CV spacing
+
+Run `python3 cv/editor/serve.py` and open <http://127.0.0.1:8766>. The editor
+requires Python 3, Typst, and Poppler (`brew install typst poppler` on macOS).
+
+Drag a slider to recompile the CV and preview the current page. The PDF and
+Typst downloads use the current settings. To adopt those settings in the
+repository, replace `cv/Lakshit_Verma_CV.typ` with the downloaded Typst file.
