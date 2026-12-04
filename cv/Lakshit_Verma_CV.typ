@@ -136,7 +136,7 @@
 #bullet[Cut repeat runs from *30s to 3.5s* by caching the full result on a hash of the sample, so that one filter change does not rescan.]
 #bullet[Shipped a web viewer with the same output as the command line, including an offline HTML report usable at *100K+* strings.]
 
-#role("Cybersecurity Intern", "23 March 2026 - 31 May 2026", "NoHack Labs", "Remote")
+#role("Cybersecurity Intern", "March 2026 - May 2026", "NoHack Labs", "Remote")
 #bullet[Tested OpenClaw for NoHack Labs with AI-assisted SAST, then first confirmed each finding by hand before it was written up.]
 #bullet[Found *20+* vulns, *5* critical: exec allowlist ignored argv, directory, and pipes, and a custom URL walked around SSRF.]
 #bullet[Cut *50+* AI-SAST findings to *2* real criticals by retriaging every alert and dropping the false ones that a manual check killed.]

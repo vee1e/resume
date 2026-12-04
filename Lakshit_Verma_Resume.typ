@@ -101,7 +101,7 @@
 #bullet(289.3)[Automated binary analysis with a sandbox and *Radare2*, with a confirm-patch-verify loop for agent-suggested fixes.]
 
 #bl(303.4, par(justify: false)[
-  *Cybersecurity Intern* #h(1fr) _23 March 2026 - 31 May 2026_ \
+  *Cybersecurity Intern* #h(1fr) _March 2026 - May 2026_ \
   _NoHack Labs_ #h(1fr) _Remote_#h(-0.5pt)
 ])
 #bullet(329.0)[Identified *20+ vulnerabilities* including *5 critical issues* using AI-assisted SAST and manual verification in OpenClaw.]
