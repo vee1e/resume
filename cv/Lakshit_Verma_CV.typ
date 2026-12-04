@@ -45,8 +45,10 @@
   ]
 }
 
-#let bullet(body) = {
-  v(6pt)
+#let bullet(body) = context {
+  let fresh = just-sectioned.get()
+  just-sectioned.update(false)
+  if not fresh { v(6pt) }
   par(justify: false, leading: 5.125pt, spacing: 0pt, hanging-indent: 10.5pt)[
     #h(1.661pt)-#h(5.021pt)#body
   ]
@@ -69,12 +71,14 @@
   v(3pt)
 }
 
-#let proj(body) = {
+#let proj(body) = context {
+  let fresh = just-sectioned.get()
+  just-sectioned.update(false)
+  if not fresh { v(11pt) }
   block(width: 100%, above: 0pt, below: 0pt)[
     #set par(justify: false, leading: 5.125pt, spacing: 0pt)
     #body
   ]
-  v(11pt)
 }
 
 #align(center)[
