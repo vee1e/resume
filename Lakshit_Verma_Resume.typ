@@ -92,7 +92,7 @@
 #bullet(212.7)[Shipped a graphical web interface to visualize the tool’s output reaching *100\% CLI feature parity*.]
 
 #bl(226.8, par(justify: false)[
-  *Undergraduate Researcher* #h(1fr) _September 2025 - December 2025_ \
+  *Undergraduate Researcher* #h(1fr) _September 2026 - December 2026_ \
   _Schneider Electric and MAHE_ #h(1fr) _Manipal, Karnataka, India_#h(-0.5pt)
 ])
 #bullet(252.4)[Built an AI AppSec platform (*329K+ CVEs*, *3.3K+ attack chains*) uniting SAST, binary analysis, and exploit testing.]
@@ -144,6 +144,6 @@
 // ---- Education ----
 #section(730.8, "Education")
 #bl(746.4, par(justify: false)[
-  *Manipal Institute of Technology, Manipal* #h(1fr) _July 2023 - August 2027_#h(-0.5pt) \
-  _B.Tech in Electronics Engineering, Minor in Computing_
+  *Manipal Institute of Technology, Manipal* #h(1fr) _July 2023 - November 2027_#h(-0.5pt) \
+  _B.Tech in Electronics Engineering (VLSI Design & Technology), Minor in Computing_
 ])

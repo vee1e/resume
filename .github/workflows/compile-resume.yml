@@ -1,4 +1,4 @@
-name: Compile Resume
+name: Compile Resume and CV
 
 on:
   push:
@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - 'Lakshit_Verma_Resume.typ'
+      - 'cv/**'
       - 'fonts-cm/**'
       - 'build.sh'
       - 'docs/**'
@@ -35,12 +36,15 @@ jobs:
           curl -fsSL https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz \
             | tar -xJ -C /tmp
           PATH="/tmp/typst-x86_64-unknown-linux-musl:$PATH" ./build.sh docs/Lakshit_Verma_Resume.pdf
+          PATH="/tmp/typst-x86_64-unknown-linux-musl:$PATH" ./cv/build.sh docs/cv/Lakshit_Verma_CV.pdf
 
           TMP_INDEX=$(mktemp)
           rm -f "$TMP_INDEX"
           GIT_INDEX_FILE="$TMP_INDEX" git add -f \
             docs/Lakshit_Verma_Resume.pdf \
+            docs/Lakshit_Verma_CV.pdf \
             docs/index.html \
+            docs/cv/index.html \
             docs/robots.txt \
             docs/sitemap.xml \
             docs/.nojekyll
@@ -51,5 +55,5 @@ jobs:
           export GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
           export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME"
           export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
-          COMMIT=$(git commit-tree "$ROOT_TREE" -m "docs: deploy resume ${GITHUB_SHA}")
+          COMMIT=$(git commit-tree "$ROOT_TREE" -m "docs: deploy resume and cv ${GITHUB_SHA}")
           git push origin "+${COMMIT}:refs/heads/gh-pages"
