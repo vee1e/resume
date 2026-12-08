@@ -148,19 +148,18 @@
 #bullet[Cut check-and-fix time by *4x* with a FastAPI backend for bulk XLSForm upload and an Angular UI that marks the bad row.]
 #bullet[Held frontend and backend coverage above *72\%* by testing the parse, upload, delete, and failure paths on both sides, in full.]
 
-#role("Board Member and Forensics Subsystem Head", "Sep 2023 - Aug 2026", "Cryptonite - Academic Cybersecurity Team", "On-Site")
-#bullet[Led forensics at Cryptonite so the team could train juniors, write its own challenges, and stay in weekly international CTFs.]
-#bullet[Held a *top 3* national CTFtime rank for more than 2 years by competing in weekly international CTFs as the forensics head.]
-#bullet[Ran forensics for niteCTF 2025, *3,744 players* and *50* challenges, including *48 hours* of live ticket support during the event.]
-#bullet[Wrote niteCTF 2024 challenges for *3,243 players*, including one 8-bit virtual machine whose XOR is built from NOR gates.]
-#bullet[Trained *20+* juniors over *10+ weeks*, left a study guide they still use, and guest-lectured Master's students at MIT Manipal.]
-#bullet[Those juniors then staffed a beginner contest of *499* players and *218* teams, including ticket support across that full weekend.]
-#bullet[Joined as *1 of 16* from *600+* members through the task phase, and placed *87th* in niteCTF 2023 in that same first season.]
+#role("Team Member, later Board Member and Forensics Head", "Sep 2023 - Aug 2026", "Cryptonite - Academic Cybersecurity Team", "On-Site")
+#bullet[Placed *87th* in niteCTF 2023 and earned *1 of 16* team spots through the task phase, which started with *600+* members.]
+#bullet[Co-ran the beginner OasisCTF 2024 with my batch and handled weekend tickets for *499 players* across *218 teams*.]
+#bullet[Wrote flagship niteCTF 2024 challenges for *3,243 players*, including an 8-bit VM that implemented XOR using NOR gates.]
+#bullet[Became forensics head in 2025 and ran niteCTF forensics (*3,744 players*, *50 challenges*), with *48 hours* on live tickets.]
+#bullet[Trained *20+* juniors over *10+ weeks*, wrote their study guide, and guest-lectured master's students at MIT Manipal.]
+#bullet[Competed in weekly international CTFs with Cryptonite, which held a *top 3* national CTFtime rank for more than two years.]
 
 #role("Core Committee Member", "November 2023 - October 2024", "Manipal University ACM Student Chapter", "Hybrid")
 #bullet[Selected as *1 of 75* from *750+* applicants to the core committee, and stayed the full year.]
 #bullet[Co-ran Classified, an ML workshop for *100+* students.]
-#bullet[Tuned the datasets for Epoch 2024, the first run of the chapter's flagship ML competition, the data competitors trained on.]
+#bullet[Tuned the datasets for Epoch 2024, the first run of the chapter's flagship ML competition.]
 
 #section("Achievements")
 #achievement[Awarded a *Linux Foundation Training (LiFT) Scholarship*, 1 of 500 worldwide.][June 2026]
@@ -188,7 +187,7 @@
   *Agora #bar #link("https://github.com/vee1e/agora")[GitHub]:* Four-agent audit for C and Python, keeping a finding only after an exploit writer crashes it in a sandbox, with a finder reading signals plus a tree-sitter call graph, a second agent trying to kill each candidate, a judge keeping what survives, and a *50-minute*, *3M-token* run keeping *5* crashes out of *35* candidates across *3* tries.
 ]
 #proj[
-  *shrunk #bar #link("https://github.com/shrunk-db/shrunk")[GitHub] #bar #link("https://shrunk-db.vercel.app")[Live]:* Time-series store for sensor readings, picking a compressor per *1,024*-point block so a query skips blocks that cannot hold the answer, taking *600K* readings from *9.2 MiB to 1.4 MiB* (*6.5x*), unpacking *2 of 196* blocks on a 5-minute query, with a constant series at *212x*, a counter at *48.7x*, a noisy gauge at *2.3x*, and *25* merged PRs as co-maintainer.
+  *shrunk #bar #link("https://github.com/shrunk-db/shrunk")[GitHub] #bar #link("https://shrunk-db.vercel.app")[Live]:* Time-series store for sensor readings, picking a compressor per *1,024*-point block so a query skips blocks that cannot hold the answer, taking *600K* readings from *9.2 MiB to 1.4 MiB* (*6.5x*), unpacking *2 of 196* blocks on a 5-minute query, with a constant series at *212x*, a counter at *48.7x*, and a noisy gauge at *2.3x*.
 ]
 #proj[
   *NiteWatch:* Filesystem recovery for damaged Btrfs and XFS images, written for NTRO and NCIIPC, parsing superblocks, B+ trees, and inodes with no external libraries, reading raw images and EnCase E01, and recovering up to *75\%* of files, including images up to *10 GB*.
@@ -211,7 +210,8 @@
 
 #section("Open Source")
 #bullet[*Maintainer* of #prs("mandiant/flare-floss"), a malware string tool. Merged *38* PRs, reviewed *42*, and that repo has *4,253* stars.]
-#bullet[*Maintainer* of #prs("shrunk-db/shrunk"), a small time-series store. Merged *25* PRs, reviewed *21*, with *5* stars on GitHub so far.]
+#bullet[*Maintainer* of #prs("shrunk-db/shrunk"), a time-series store with *5* stars. Authored *30* merged PRs and reviewed *23*.]
+#bullet[*Maintainer* of #link("https://github.com/vee1e/isscope")[*IsScope*], a GitHub issue triage tool with *16* stars and *19* forks. Merged *26* PRs.]
 #bullet[Merged *4* PRs into #prs("mandiant/flare-floss-testfiles"), adding the sample files used to test that string tool against real malware.]
 #bullet[Merged *2* PRs into #prs("mandiant/macos-UnifiedLogs"), fixing how the parser reads Apple unified log files straight from a Mac.]
 #bullet[Merged *2* PRs into #prs("williballenthin/lancelot"), fixing a crash on some Windows binaries and a spreadsheet export that broke.]
