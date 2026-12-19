@@ -29,14 +29,38 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Cache Typst binary
+        id: typst-cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/typst-0.15.1
+          key: typst-0.15.1-x86_64-linux-musl
+
+      - name: Install Typst
+        if: steps.typst-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/typst-0.15.1
+          curl -fsSL https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz \
+            | tar -xJ --strip-components=1 -C /tmp/typst-0.15.1
+
       - name: Compile and deploy to gh-pages
         env:
           TZ: "Asia/Kolkata"
         run: |
-          curl -fsSL https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz \
-            | tar -xJ -C /tmp
-          PATH="/tmp/typst-x86_64-unknown-linux-musl:$PATH" ./build.sh docs/Lakshit_Verma_Resume.pdf
-          PATH="/tmp/typst-x86_64-unknown-linux-musl:$PATH" ./cv/build.sh docs/cv/Lakshit_Verma_CV.pdf
+          export PATH="/tmp/typst-0.15.1:$PATH"
+          ./build.sh docs/Lakshit_Verma_Resume.pdf &
+          p1=$!
+          ./cv/build.sh docs/cv/Lakshit_Verma_CV.pdf &
+          p2=$!
+          wait "$p1" && wait "$p2"
+
+          if command -v qpdf >/dev/null 2>&1; then
+            qpdf --linearize --object-streams=generate --recompress-flate --replace-input docs/Lakshit_Verma_Resume.pdf &
+            q1=$!
+            qpdf --linearize --object-streams=generate --recompress-flate --replace-input docs/cv/Lakshit_Verma_CV.pdf &
+            q2=$!
+            wait "$q1" && wait "$q2"
+          fi
 
           TMP_INDEX=$(mktemp)
           rm -f "$TMP_INDEX"

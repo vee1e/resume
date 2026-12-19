@@ -74,8 +74,10 @@
   let revision = 0;
   let rendering = false;
   let timer;
+  let abortController;
   let selected;
   let drag;
+  let previewUrl;
 
   function description(handle) {
     const control = controls.get(handle.key);
@@ -85,7 +87,16 @@
 
   function showPage() {
     page = Math.min(Math.max(page, 0), result.pages.length - 1);
-    preview.src = "data:image/png;base64," + result.pages[page];
+    if (previewUrl) {
+      URL.revokeObjectURL(previewUrl);
+      previewUrl = undefined;
+    }
+    if (result.format === "svg") {
+      previewUrl = URL.createObjectURL(new Blob([result.pages[page]], {type: "image/svg+xml"}));
+      preview.src = previewUrl;
+    } else {
+      preview.src = "data:image/png;base64," + result.pages[page];
+    }
     preview.alt = "Compiled CV, page " + (page + 1);
     preview.hidden = false;
     get("page-number").textContent = `Page ${page + 1} / ${result.pages.length}`;
@@ -166,19 +177,25 @@
     revision += 1;
     download.disabled = source.disabled = true;
     status.textContent = "Rendering CV…";
-    if (!rendering && !timer) timer = setTimeout(render, 70);
+    if (!rendering && !timer) timer = setTimeout(render, 16);
+  }
+
+  function currentValues() {
+    return Object.fromEntries(Array.from(controls, ([key, control]) => [key, control.value]));
   }
 
   async function render() {
     timer = undefined;
     rendering = true;
     const current = revision;
+    if (abortController) abortController.abort();
+    abortController = new AbortController();
     try {
-      const values = Object.fromEntries(Array.from(controls, ([key, control]) => [key, control.value]));
       const response = await fetch("/render", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify(values),
+        body: JSON.stringify(currentValues()),
+        signal: abortController.signal,
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error);
@@ -188,11 +205,11 @@
       download.disabled = source.disabled = false;
       status.textContent = "Preview up to date";
     } catch (error) {
-      if (current === revision) status.textContent = error.message;
+      if (error.name !== "AbortError" && current === revision) status.textContent = error.message;
     } finally {
       rendering = false;
       if (current !== revision) {
-        timer = setTimeout(render, 70);
+        timer = setTimeout(render, 16);
       }
     }
   }
@@ -221,9 +238,23 @@
     hint.textContent = initialHint;
     refresh();
   };
-  download.onclick = () => {
-    const bytes = Uint8Array.from(atob(result.pdf), character => character.charCodeAt(0));
-    save(new Blob([bytes], {type: "application/pdf"}), "Lakshit_Verma_CV.pdf");
+  download.onclick = async () => {
+    if (result?.pdf) {
+      const bytes = Uint8Array.from(atob(result.pdf), character => character.charCodeAt(0));
+      save(new Blob([bytes], {type: "application/pdf"}), "Lakshit_Verma_CV.pdf");
+      return;
+    }
+    try {
+      const response = await fetch("/pdf", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(currentValues()),
+      });
+      if (!response.ok) throw new Error("Could not generate PDF.");
+      save(await response.blob(), "Lakshit_Verma_CV.pdf");
+    } catch (error) {
+      status.textContent = error.message;
+    }
   };
   source.onclick = () => save(new Blob([result.source], {type: "text/plain"}), "Lakshit_Verma_CV.typ");
   new ResizeObserver(() => { if (result) showHandles(); }).observe(handles);
