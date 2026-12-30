@@ -119,7 +119,7 @@
   *Board Member and Forensics Subsystem Head* #h(1fr) _Jan 2024 - Aug 2026_ \
   _Cryptonite - Academic Cybersecurity Team_ #h(1fr) _On-Site_#h(-0.5pt)
 ])
-#bullet(445.3)[Competed in weekly international CTF competitions, maintaining the team’s *top 3 national ranking* for 2+ years.]
+#bullet(445.3)[Ranked *\#1 in India (2026)* and *\#13 in the world* on CTFtime by competing in weekly international CTF competitions.]
 #bullet(457.6)[Planned, created and executed *10+ weeks of training material* for junior team members spanning 2 domains.]
 #bullet(469.9)[Authored *5+ security exercises* for the team’s flagship, international-level CTF with *3,500+ participants*.]
 

@@ -154,7 +154,7 @@
 #bullet[Wrote flagship niteCTF 2024 challenges for *3,243 players*, including an 8-bit VM that implemented XOR using NOR gates.]
 #bullet[Became forensics head in 2025 and ran niteCTF forensics (*3,744 players*, *50 challenges*), with *48 hours* on live tickets.]
 #bullet[Trained *20+* juniors over *10+ weeks*, wrote their study guide, and guest-lectured master's students at MIT Manipal.]
-#bullet[Competed in weekly international CTFs with Cryptonite, which held a *top 3* national CTFtime rank for more than two years.]
+#bullet[Ranked *\#1 in India (2026)* and *\#13 in the world* on CTFtime by competing in weekly international CTFs with the team.]
 
 #role("Core Committee Member", "November 2023 - October 2024", "Manipal University ACM Student Chapter", "Hybrid")
 #bullet[Selected as *1 of 75* from *750+* applicants to the core committee, and stayed the full year.]
